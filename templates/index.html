@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishSentry AI — Anoosha</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">PS</div><div><b>PhishSentry AI</b><small>SOC DEFENSE CONSOLE</small></div></div>
+    <nav>
+      <button class="nav active" data-view="dashboard">◫ Dashboard</button>
+      <button class="nav" data-view="analyze">⌁ Analyze Threat</button>
+      <button class="nav" data-view="history">◷ Scan History</button>
+      <button class="nav" data-view="lab">✦ Intelligence Lab</button>
+      <button class="nav" data-view="roadmap">◎ FYP Roadmap</button>
+    </nav>
+    <div class="side-foot"><span class="dot"></span> Local Engine Online<br><small>Owner: Anoosha • Defensive prototype</small></div>
+  </aside>
+
+  <main>
+    <header><div><small class="eyebrow">AI-POWERED SOCIAL ENGINEERING DEFENSE</small><h1 id="pageTitle">Security Overview</h1></div><button class="primary" data-go="analyze">+ New Scan</button></header>
+
+    <section id="dashboard" class="view active">
+      <div class="hero card">
+        <div><span class="tag">PHISHSENTRY / ACTIVE DEFENSE</span><h2>Detect deception before<br>it becomes a breach.</h2><p>Analyze suspicious emails, messages and URLs using explainable security rules plus a local machine-learning classifier.</p><div class="actions"><button class="primary" data-go="analyze">Launch Threat Analysis</button><button class="secondary" data-go="roadmap">View FYP Expansion</button></div></div>
+        <div class="radar"><div class="sweep"></div><b>AI</b></div>
+      </div>
+      <div class="stats">
+        <div class="card stat"><small>TOTAL SCANS</small><strong id="totalScans">0</strong><span>Local history</span></div>
+        <div class="card stat"><small>THREATS DETECTED</small><strong id="threatsDetected">0</strong><span>Risk ≥ 60</span></div>
+        <div class="card stat"><small>AVERAGE RISK</small><strong><i id="avgRisk">0</i>/100</strong><span>Across all scans</span></div>
+        <div class="card stat danger"><small>CRITICAL ALERTS</small><strong id="criticalAlerts">0</strong><span>Immediate review</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="panel-title"><div><small class="eyebrow">CAPABILITIES</small><h3>Detection Stack</h3></div><span class="pill">LOCAL-FIRST</span></div><div class="caps"><article><small>01</small><b>ML Text Classifier</b><p>TF-IDF + Logistic Regression probability scoring.</p></article><article><small>02</small><b>URL Intelligence</b><p>Flags obfuscation, IP hosts, shorteners and suspicious structures.</p></article><article><small>03</small><b>Social Engineering</b><p>Detects urgency, impersonation and credential requests.</p></article><article><small>04</small><b>Explainable Verdicts</b><p>Shows why the content was considered risky.</p></article></div></div>
+        <div class="card"><div class="panel-title"><div><small class="eyebrow">RECENT ACTIVITY</small><h3>Latest Scans</h3></div><button class="ghost" data-go="history">View all</button></div><div id="recentList" class="activity-list">No scans yet.</div></div>
+      </div>
+    </section>
+
+    <section id="analyze" class="view">
+      <div class="grid2 analysis">
+        <div class="card">
+          <div class="panel-title"><div><small class="eyebrow">THREAT ANALYZER</small><h3>Inspect Suspicious Content</h3></div><span class="pill green">ML READY</span></div>
+          <div class="types"><button class="type active" data-type="email">Email</button><button class="type" data-type="url">URL</button><button class="type" data-type="message">Message</button></div>
+          <label>Sender / From<input id="sender" placeholder="security@company-example.com"></label>
+          <label>Subject<input id="subject" placeholder="Urgent: verify your account"></label>
+          <label>Message body<textarea id="text" placeholder="Paste suspicious content here..."></textarea></label>
+          <label>Embedded URL<input id="url" placeholder="https://example.com/login"></label>
+          <label>Attachment filename (optional)<input id="attachment" placeholder="invoice.zip"></label>
+          <div class="actions"><button class="primary" id="analyzeBtn">Analyze with PhishSentry AI</button><button class="secondary" id="sampleBtn">Load Demo Threat</button><button class="ghost" id="clearBtn">Clear</button></div>
+          <p class="note">Analysis runs locally. No external AI API is required.</p>
+        </div>
+        <div class="card result-card">
+          <div id="emptyResult" class="empty-result"><div>◇</div><h3>Awaiting Analysis</h3><p>Your explainable risk score and findings will appear here.</p></div>
+          <div id="result" class="hidden"><div class="result-top"><div><small class="eyebrow">ANALYSIS VERDICT</small><h2 id="verdict">—</h2><span class="pill" id="severity">—</span></div><div class="score" id="scoreRing"><div><b id="riskScore">0</b><small>/100</small></div></div></div><div class="meter"><span id="meterFill"></span></div><div class="mlrow"><span>ML phishing probability</span><b id="mlProb">0%</b></div><hr><h4>Why PhishSentry flagged this</h4><div id="reasons"></div><hr><h4>Recommended action</h4><div id="recs"></div><a id="exportLink" class="secondary export" href="#">Export JSON Report</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="view"><div class="card"><div class="panel-title"><div><small class="eyebrow">LOCAL AUDIT TRAIL</small><h3>Scan History</h3></div><button class="secondary" id="refresh">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Time</th><th>Type</th><th>Target</th><th>Risk</th><th>Severity</th><th>Verdict</th></tr></thead><tbody id="historyBody"></tbody></table></div></div></section>
+
+    <section id="lab" class="view"><div class="card intro"><small class="eyebrow">INTELLIGENCE LAB</small><h2>How the hybrid AI engine thinks.</h2><p>PhishSentry combines a local machine-learning probability with transparent security indicators, creating a strong base for explainable-AI research.</p></div><div class="grid3"><article class="card"><small>01</small><h3>Language Model</h3><p>TF-IDF converts text into weighted features and Logistic Regression estimates phishing probability.</p></article><article class="card"><small>02</small><h3>Behavioral Rules</h3><p>Looks for urgency, credential requests, impersonation cues and manipulative formatting.</p></article><article class="card"><small>03</small><h3>URL Heuristics</h3><p>Checks punycode, shorteners, IP hosts, subdomain depth and sensitive-action paths.</p></article></div></section>
+
+    <section id="roadmap" class="view"><div class="card intro"><small class="eyebrow">FYP EVOLUTION PATH</small><h2>From GUI prototype to research-grade platform.</h2><p>Anoosha can keep this same codebase and expand it instead of rebuilding from zero.</p></div><div class="road"><article class="card current"><small>PHASE 1</small><h3>GUI Prototype</h3><p>Email, message and URL analysis, local ML, explainable scoring and history.</p></article><article class="card"><small>PHASE 2</small><h3>Advanced ML</h3><p>Verified datasets, model comparison, cross-validation, precision, recall and F1.</p></article><article class="card"><small>PHASE 3</small><h3>Multimodal Detection</h3><p>QR phishing, attachments, email headers, webpage visuals and richer features.</p></article><article class="card"><small>PHASE 4</small><h3>Real-Time Defense</h3><p>Browser/email integrations, threat-intelligence feeds and organization workflows.</p></article><article class="card"><small>FYP</small><h3>Explainable AI Research</h3><p>Compare hybrid detection with traditional rules and pure ML against AI-assisted social engineering.</p></article></div></section>
+  </main>
+  <div id="toast"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

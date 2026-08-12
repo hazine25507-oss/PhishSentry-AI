@@ -1,0 +1,22 @@
+PHISHSENTRY AI — ANOOSHA
+
+CURRENT PHASE:
+GUI-first functional prototype.
+
+FYP DIRECTION:
+Explainable Hybrid AI for Multi-Modal Phishing and Social Engineering Detection.
+
+UPGRADE PATH:
+- Larger verified datasets
+- Logistic Regression / SVM / Random Forest / XGBoost / transformer comparison
+- Precision / Recall / F1 / ROC-AUC evaluation
+- QR phishing detection
+- Email-header analysis
+- Attachment metadata and sandbox integrations
+- Website screenshot and look-alike detection
+- Threat-intelligence APIs
+- Browser extension
+- Gmail / Outlook integrations
+- Organization policy engine
+- Analyst case management
+- Explainable AI methods
